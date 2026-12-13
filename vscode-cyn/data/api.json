@@ -1,0 +1,207 @@
+{
+  "modules": {
+    "Input": { "doc": "Entrada del jugador (teclado, mando y pantalla táctil comparten acciones: left, right, up, down, jump, run, crouch, grab, interact, pause).", "members": [
+      { "name": "pressed", "kind": "fn", "sig": "pressed(accion: String) -> Bool", "doc": "true sólo en el frame en que se pulsa la acción." },
+      { "name": "down", "kind": "fn", "sig": "down(accion: String) -> Bool", "doc": "true mientras la acción está mantenida." },
+      { "name": "axis", "kind": "fn", "sig": "axis(negativa: String, positiva: String) -> Float", "doc": "Eje -1…1. Con stick analógico o joystick táctil devuelve el valor continuo." },
+      { "name": "bind", "kind": "fn", "sig": "bind(accion: String, tecla1: String, ...)", "doc": "Reasigna las teclas de una acción (no afecta a mando ni táctil)." },
+      { "name": "keys", "kind": "fn", "sig": "keys(accion: String) -> Array", "doc": "Teclas asignadas a una acción." },
+      { "name": "captureKey", "kind": "fn", "sig": "captureKey() -> String", "doc": "Tecla pulsada en este frame (\"\" si ninguna). Para pantallas de reasignación." },
+      { "name": "device", "kind": "fn", "sig": "device() -> String", "doc": "Último dispositivo usado: \"keyboard\", \"gamepad\" o \"touch\"." },
+      { "name": "glyph", "kind": "fn", "sig": "glyph(accion: String) -> String", "doc": "Etiqueta del control de esa acción en el dispositivo activo (\"E\", \"CUADRADO\", \"X\", \"ACCION\"…). Úsala en los avisos al jugador." },
+      { "name": "touchLayout", "kind": "fn", "sig": "touchLayout(disposicion: String)", "doc": "Controles en pantalla táctil: \"full\" (joystick + botones), \"story\" (tocar = avanzar + botón saltar) o \"none\"." },
+      { "name": "setContext", "kind": "fn", "sig": "setContext(etiqueta: String, accion: String = \"interact\")", "doc": "Qué muestra y hace el botón contextual táctil (\"HABLAR\", \"AGARRAR\"…). Etiqueta vacía = nada que hacer. Acción: \"interact\" o \"grab\"." },
+      { "name": "stickX", "kind": "fn", "sig": "stickX() -> Float", "doc": "Stick/joystick horizontal, -1…1." },
+      { "name": "stickY", "kind": "fn", "sig": "stickY() -> Float", "doc": "Stick/joystick vertical, -1…1 (abajo es positivo)." }
+    ]},
+    "Time": { "doc": "Tiempo del juego.", "members": [
+      { "name": "delta", "kind": "prop", "sig": "delta: Float", "doc": "Segundos del último frame." },
+      { "name": "elapsed", "kind": "prop", "sig": "elapsed: Float", "doc": "Segundos desde que arrancó la escena." }
+    ]},
+    "Scene": { "doc": "Escena activa: búsqueda, creación y cambio de entidades y escenas.", "members": [
+      { "name": "find", "kind": "fn", "sig": "find(nombre: String) -> Node2D | null", "doc": "Entidad por nombre (null si no existe)." },
+      { "name": "findByTag", "kind": "fn", "sig": "findByTag(etiqueta: String) -> Array", "doc": "Todas las entidades con esa etiqueta." },
+      { "name": "change", "kind": "fn", "sig": "change(escena: String)", "doc": "Cambia de escena al final del frame." },
+      { "name": "reload", "kind": "fn", "sig": "reload()", "doc": "Recarga la escena actual." },
+      { "name": "spawn", "kind": "fn", "sig": "spawn({name, x, y, w, h, color, texture, layer, solid, trigger, body, tags, script}) -> Node2D", "doc": "Crea una entidad en tiempo de ejecución a partir de un diccionario." },
+      { "name": "name", "kind": "prop", "sig": "name: String", "doc": "Nombre de la escena actual." },
+      { "name": "gravity", "kind": "prop", "sig": "gravity: Float", "doc": "Gravedad vertical del mundo." }
+    ]},
+    "Physics": { "doc": "Consultas físicas.", "members": [
+      { "name": "raycast", "kind": "fn", "sig": "raycast(x0, y0, x1, y1, mask = 65535, ignorar = \"\", triggers = false) -> Dict | null", "doc": "Rayo entre dos puntos. Devuelve {x, y, distance, nx, ny, entity} o null." },
+      { "name": "overlapCircle", "kind": "fn", "sig": "overlapCircle(x, y, radio, mask = 65535) -> Array", "doc": "Entidades que tocan un círculo." }
+    ]},
+    "Lighting": { "doc": "Iluminación de la escena.", "members": [
+      { "name": "level", "kind": "fn", "sig": "level(x: Float, y: Float) -> Float", "doc": "Iluminación en un punto del mundo (0 oscuridad, 1 luz total); misma regla que el render." },
+      { "name": "enabled", "kind": "prop", "sig": "enabled: Bool", "doc": "Activa o desactiva la iluminación." },
+      { "name": "ambient", "kind": "prop", "sig": "ambient: Float", "doc": "Luz ambiente 0…1." }
+    ]},
+    "Camera": { "doc": "Cámara 2D.", "members": [
+      { "name": "follow", "kind": "fn", "sig": "follow(nombre: String)", "doc": "Sigue a una entidad." },
+      { "name": "stopFollow", "kind": "fn", "sig": "stopFollow()", "doc": "Deja de seguir." },
+      { "name": "setLimits", "kind": "fn", "sig": "setLimits(x0, y0, x1, y1)", "doc": "Límites del mundo para la cámara." },
+      { "name": "clearLimits", "kind": "fn", "sig": "clearLimits()", "doc": "Quita los límites." },
+      { "name": "lookAhead", "kind": "fn", "sig": "lookAhead(dx, dy)", "doc": "Desplaza la cámara hacia donde mira el jugador." },
+      { "name": "shake", "kind": "fn", "sig": "shake(amplitud: Float, segundos: Float)", "doc": "Sacudida decreciente (se escala con el ajuste cameraShake)." },
+      { "name": "position", "kind": "prop", "sig": "position: Vec2", "doc": "Posición de la cámara." },
+      { "name": "zoom", "kind": "prop", "sig": "zoom: Float", "doc": "Zoom de la cámara (1 = normal)." }
+    ]},
+    "Audio": { "doc": "Sonido y música por buses (sfx, ambient, master).", "members": [
+      { "name": "play", "kind": "fn", "sig": "play(nombre: String, volumen = 1, bucle = false, bus = \"sfx\")", "doc": "Reproduce un sonido. El volumen final es volumen × bus × master." },
+      { "name": "stop", "kind": "fn", "sig": "stop(nombre: String)", "doc": "Detiene un sonido." },
+      { "name": "stopAll", "kind": "fn", "sig": "stopAll()", "doc": "Detiene todos los sonidos." },
+      { "name": "setVolume", "kind": "fn", "sig": "setVolume(bus: String, valor: Float)", "doc": "Volumen del bus 0…1 (se guarda en Settings)." },
+      { "name": "volume", "kind": "fn", "sig": "volume(bus: String) -> Float", "doc": "Volumen actual del bus." }
+    ]},
+    "Window": { "doc": "Ventana del juego.", "members": [
+      { "name": "available", "kind": "prop", "sig": "available: Bool", "doc": "true si hay una ventana anfitriona." },
+      { "name": "fullscreen", "kind": "prop", "sig": "fullscreen: Bool", "doc": "Pantalla completa (se guarda en Settings)." },
+      { "name": "width", "kind": "prop", "sig": "width: Int", "doc": "Ancho del contenido." },
+      { "name": "height", "kind": "prop", "sig": "height: Int", "doc": "Alto del contenido." },
+      { "name": "brightness", "kind": "prop", "sig": "brightness: Float", "doc": "Brillo de pantalla (1 = sin cambio, 0.5…2)." },
+      { "name": "setSize", "kind": "fn", "sig": "setSize(ancho, alto)", "doc": "Cambia el tamaño (se ignora en pantalla completa)." }
+    ]},
+    "Timer": { "doc": "Temporizadores.", "members": [
+      { "name": "after", "kind": "fn", "sig": "after(segundos: Float, funcion) -> Int", "doc": "Ejecuta la función una vez. Devuelve un id." },
+      { "name": "every", "kind": "fn", "sig": "every(segundos: Float, funcion) -> Int", "doc": "Ejecuta la función cada intervalo. Devuelve un id." },
+      { "name": "cancel", "kind": "fn", "sig": "cancel(id: Int)", "doc": "Cancela un temporizador." }
+    ]},
+    "Save": { "doc": "Partida guardada (save.json).", "members": [
+      { "name": "set", "kind": "fn", "sig": "set(clave: String, valor)", "doc": "Guarda un valor." },
+      { "name": "get", "kind": "fn", "sig": "get(clave: String, defecto = null)", "doc": "Lee un valor." },
+      { "name": "has", "kind": "fn", "sig": "has(clave: String) -> Bool", "doc": "¿Existe la clave?" },
+      { "name": "remove", "kind": "fn", "sig": "remove(clave: String)", "doc": "Borra la clave." },
+      { "name": "flush", "kind": "fn", "sig": "flush()", "doc": "Escribe a disco ahora." }
+    ]},
+    "Settings": { "doc": "Preferencias del jugador (settings.json): volumen, brillo, controles, ventana.", "members": [
+      { "name": "set", "kind": "fn", "sig": "set(clave: String, valor)", "doc": "Guarda un ajuste." },
+      { "name": "get", "kind": "fn", "sig": "get(clave: String, defecto = null)", "doc": "Lee un ajuste." },
+      { "name": "has", "kind": "fn", "sig": "has(clave: String) -> Bool", "doc": "¿Existe el ajuste?" },
+      { "name": "remove", "kind": "fn", "sig": "remove(clave: String)", "doc": "Borra el ajuste." }
+    ]},
+    "Math": { "doc": "Funciones matemáticas.", "members": [
+      { "name": "pi", "kind": "prop", "sig": "pi: Float", "doc": "π." },
+      { "name": "sin", "kind": "fn", "sig": "sin(x: Float) -> Float", "doc": "Seno (radianes)." },
+      { "name": "cos", "kind": "fn", "sig": "cos(x: Float) -> Float", "doc": "Coseno (radianes)." },
+      { "name": "tan", "kind": "fn", "sig": "tan(x: Float) -> Float", "doc": "Tangente (radianes)." },
+      { "name": "atan2", "kind": "fn", "sig": "atan2(y: Float, x: Float) -> Float", "doc": "Ángulo del vector (x, y)." },
+      { "name": "pow", "kind": "fn", "sig": "pow(base: Float, exp: Float) -> Float", "doc": "Potencia." },
+      { "name": "sqrt", "kind": "fn", "sig": "sqrt(x: Float) -> Float", "doc": "Raíz cuadrada." },
+      { "name": "lerp", "kind": "fn", "sig": "lerp(a: Float, b: Float, t: Float) -> Float", "doc": "Interpolación lineal." },
+      { "name": "random", "kind": "fn", "sig": "random() -> Float", "doc": "Número aleatorio 0…1." },
+      { "name": "randomInt", "kind": "fn", "sig": "randomInt(min: Int, max: Int) -> Int", "doc": "Entero aleatorio en [min, max]." }
+    ]},
+    "Events": { "doc": "Bus de eventos entre scripts.", "members": [
+      { "name": "on", "kind": "fn", "sig": "on(evento: String, funcion)", "doc": "Escucha un evento." },
+      { "name": "emit", "kind": "fn", "sig": "emit(evento: String, ...args)", "doc": "Lanza un evento con argumentos." },
+      { "name": "clear", "kind": "fn", "sig": "clear()", "doc": "Quita todos los oyentes." }
+    ]}
+  },
+  "globals": [
+    { "name": "print", "sig": "print(...valores)", "doc": "Escribe en la consola del editor." },
+    { "name": "str", "sig": "str(valor) -> String", "doc": "Convierte a texto." },
+    { "name": "int", "sig": "int(valor) -> Int", "doc": "Convierte a entero." },
+    { "name": "float", "sig": "float(valor) -> Float", "doc": "Convierte a decimal." },
+    { "name": "type", "sig": "type(valor) -> String", "doc": "Nombre del tipo del valor." },
+    { "name": "len", "sig": "len(valor) -> Int", "doc": "Longitud de texto, array o diccionario." },
+    { "name": "abs", "sig": "abs(x) -> Float", "doc": "Valor absoluto." },
+    { "name": "floor", "sig": "floor(x) -> Int", "doc": "Redondea hacia abajo." },
+    { "name": "ceil", "sig": "ceil(x) -> Int", "doc": "Redondea hacia arriba." },
+    { "name": "round", "sig": "round(x) -> Int", "doc": "Redondea al más cercano." },
+    { "name": "sqrt", "sig": "sqrt(x) -> Float", "doc": "Raíz cuadrada." },
+    { "name": "max", "sig": "max(a, b) -> Float", "doc": "Mayor de dos valores." },
+    { "name": "min", "sig": "min(a, b) -> Float", "doc": "Menor de dos valores." },
+    { "name": "clamp", "sig": "clamp(x, minimo, maximo) -> Float", "doc": "Limita x al rango." },
+    { "name": "instanceOf", "sig": "instanceOf(objeto, Clase) -> Bool", "doc": "¿El objeto es de esa clase?" },
+    { "name": "assert", "sig": "assert(condicion, mensaje?)", "doc": "Falla (y detiene el test) si la condición es falsa." }
+  ],
+  "types": ["Int", "Float", "Bool", "String", "Array", "Dict", "Any", "Func", "Function", "Void", "Null", "Node2D", "Character2D", "Vec2"],
+  "arrayMethods": [
+    { "name": "length", "sig": "length", "doc": "Número de elementos." }, { "name": "isEmpty", "sig": "isEmpty", "doc": "¿Vacío?" },
+    { "name": "first", "sig": "first", "doc": "Primer elemento." }, { "name": "last", "sig": "last", "doc": "Último elemento." },
+    { "name": "push", "sig": "push(x)", "doc": "Añade al final." }, { "name": "pop", "sig": "pop()", "doc": "Quita y devuelve el último." },
+    { "name": "contains", "sig": "contains(x) -> Bool", "doc": "¿Contiene x?" }, { "name": "indexOf", "sig": "indexOf(x) -> Int", "doc": "Posición de x (-1 si no está)." },
+    { "name": "removeAt", "sig": "removeAt(i)", "doc": "Quita el elemento i." }, { "name": "insert", "sig": "insert(i, x)", "doc": "Inserta en la posición i." },
+    { "name": "clear", "sig": "clear()", "doc": "Vacía el array." }, { "name": "join", "sig": "join(separador) -> String", "doc": "Une los elementos en un texto." },
+    { "name": "map", "sig": "map(funcion) -> Array", "doc": "Transforma cada elemento." }, { "name": "filter", "sig": "filter(funcion) -> Array", "doc": "Conserva los que cumplen." },
+    { "name": "each", "sig": "each(funcion)", "doc": "Ejecuta la función en cada elemento." }, { "name": "reverse", "sig": "reverse()", "doc": "Invierte el orden." },
+    { "name": "sort", "sig": "sort()", "doc": "Ordena." }
+  ],
+  "stringMethods": [
+    { "name": "length", "sig": "length", "doc": "Número de caracteres." }, { "name": "upper", "sig": "upper() -> String", "doc": "Mayúsculas." },
+    { "name": "lower", "sig": "lower() -> String", "doc": "Minúsculas." }, { "name": "trim", "sig": "trim() -> String", "doc": "Quita espacios de los extremos." },
+    { "name": "contains", "sig": "contains(t) -> Bool", "doc": "¿Contiene t?" }, { "name": "startsWith", "sig": "startsWith(t) -> Bool", "doc": "¿Empieza por t?" },
+    { "name": "endsWith", "sig": "endsWith(t) -> Bool", "doc": "¿Termina en t?" }, { "name": "replace", "sig": "replace(a, b) -> String", "doc": "Sustituye a por b." },
+    { "name": "split", "sig": "split(separador) -> Array", "doc": "Divide en partes." }, { "name": "substring", "sig": "substring(desde, cuantos) -> String", "doc": "Subcadena." }
+  ],
+  "dictMethods": [
+    { "name": "keys", "sig": "keys() -> Array", "doc": "Claves." }, { "name": "values", "sig": "values() -> Array", "doc": "Valores." },
+    { "name": "has", "sig": "has(clave) -> Bool", "doc": "¿Existe la clave?" }, { "name": "remove", "sig": "remove(clave)", "doc": "Borra la clave." },
+    { "name": "count", "sig": "count", "doc": "Número de entradas." }
+  ],
+  "entity": [
+    { "name": "name", "kind": "prop", "sig": "name: String", "doc": "Nombre de la entidad." },
+    { "name": "position", "kind": "prop", "sig": "position: Vec2", "doc": "Posición en el mundo (x, y)." },
+    { "name": "localPosition", "kind": "prop", "sig": "localPosition: Vec2", "doc": "Posición relativa al padre." },
+    { "name": "scale", "kind": "prop", "sig": "scale: Vec2", "doc": "Escala." },
+    { "name": "rotation", "kind": "prop", "sig": "rotation: Float", "doc": "Rotación en radianes." },
+    { "name": "visible", "kind": "prop", "sig": "visible: Bool", "doc": "Visibilidad del sprite." },
+    { "name": "active", "kind": "prop", "sig": "active: Bool", "doc": "Si está activa (se actualiza y se dibuja)." },
+    { "name": "text", "kind": "prop", "sig": "text: String", "doc": "Texto (si la entidad tiene componente de texto)." },
+    { "name": "frame", "kind": "prop", "sig": "frame: Int", "doc": "Fotograma del sprite." },
+    { "name": "velocity", "kind": "prop", "sig": "velocity: Vec2", "doc": "Velocidad (si tiene cuerpo físico)." },
+    { "name": "isGrounded", "kind": "prop", "sig": "isGrounded: Bool", "doc": "¿Está en el suelo?" },
+    { "name": "gravityScale", "kind": "prop", "sig": "gravityScale: Float", "doc": "Escala de gravedad." },
+    { "name": "lightRadius", "kind": "prop", "sig": "lightRadius: Float", "doc": "Radio de su luz." },
+    { "name": "lightDirection", "kind": "prop", "sig": "lightDirection: Float", "doc": "Dirección de su luz (grados)." },
+    { "name": "destroy", "kind": "fn", "sig": "destroy()", "doc": "Elimina la entidad." },
+    { "name": "hasTag", "kind": "fn", "sig": "hasTag(etiqueta: String) -> Bool", "doc": "¿Tiene esa etiqueta?" },
+    { "name": "addTag", "kind": "fn", "sig": "addTag(etiqueta: String)", "doc": "Añade una etiqueta." },
+    { "name": "playAnimation", "kind": "fn", "sig": "playAnimation(nombre: String)", "doc": "Reproduce una animación." },
+    { "name": "setColor", "kind": "fn", "sig": "setColor(r, g, b)", "doc": "Tinte del sprite (0…1)." },
+    { "name": "setSize", "kind": "fn", "sig": "setSize(ancho, alto)", "doc": "Tamaño del sprite." },
+    { "name": "setLightColor", "kind": "fn", "sig": "setLightColor(r, g, b)", "doc": "Color de su luz." },
+    { "name": "overlapping", "kind": "fn", "sig": "overlapping() -> Array", "doc": "Entidades que la tocan ahora." },
+    { "name": "probe", "kind": "fn", "sig": "probe(dx, dy) -> Array", "doc": "Entidades que tocaría si se desplazara (dx, dy), sin moverla." },
+    { "name": "moveAndSlide", "kind": "fn", "sig": "moveAndSlide(delta: Float)", "doc": "Mueve el cuerpo físico con colisiones y gravedad." },
+    { "name": "clone", "kind": "fn", "sig": "clone() -> Node2D", "doc": "Duplica la entidad." },
+    { "name": "burst", "kind": "fn", "sig": "burst(n: Int)", "doc": "Emite n partículas de golpe." }
+  ],
+  "hooks": [
+    { "name": "onReady", "snippet": "func onReady() {\n\t$0\n}", "doc": "Se llama una vez al crear la entidad." },
+    { "name": "onUpdate", "snippet": "func onUpdate(delta: Float) {\n\t$0\n}", "doc": "Se llama cada frame con los segundos transcurridos." },
+    { "name": "onTriggerEnter", "snippet": "func onTriggerEnter(other) {\n\t$0\n}", "doc": "Algo entra en el trigger de esta entidad." },
+    { "name": "onTriggerExit", "snippet": "func onTriggerExit(other) {\n\t$0\n}", "doc": "Algo sale del trigger." },
+    { "name": "onCollision", "snippet": "func onCollision(other) {\n\t$0\n}", "doc": "Colisión con otra entidad." }
+  ],
+  "keywords": {
+    "class": "Declara una clase de script: `class Nombre extends Node2D { ... }`.",
+    "extends": "Hereda de otra clase (normalmente Node2D o Character2D).",
+    "func": "Declara una función o método: `func nombre(a: Int) { ... }`.",
+    "var": "Variable mutable. Admite tipo opcional: `var x: Float = 1.0`.",
+    "let": "Variable inmutable.",
+    "const": "Constante.",
+    "if": "Condicional: `if cond { ... } else { ... }`.",
+    "else": "Rama alternativa de un `if`.",
+    "while": "Bucle mientras la condición sea cierta.",
+    "for": "Bucle sobre una colección: `for x in lista { ... }`.",
+    "in": "Separa la variable de la colección en `for x in lista`.",
+    "return": "Devuelve un valor de la función.",
+    "break": "Sale del bucle.",
+    "continue": "Pasa a la siguiente iteración.",
+    "try": "Bloque que puede lanzar un error: `try { ... } catch e { ... }`.",
+    "catch": "Captura un error lanzado en `try`.",
+    "throw": "Lanza un error.",
+    "finally": "Se ejecuta siempre tras `try`/`catch`.",
+    "import": "Importa un módulo.",
+    "new": "Crea una instancia de una clase.",
+    "self": "La instancia actual.",
+    "super": "La clase padre.",
+    "emit": "Lanza un evento.",
+    "on": "Escucha un evento.",
+    "private": "Miembro privado de la clase.",
+    "static": "Miembro estático de la clase.",
+    "and": "Y lógico.", "or": "O lógico.", "not": "Negación lógica.", "as": "Alias en `import`.",
+    "true": "Verdadero.", "false": "Falso.", "null": "Valor nulo."
+  }
+}

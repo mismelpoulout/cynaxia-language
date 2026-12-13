@@ -1,0 +1,138 @@
+{
+  "name": "cyn-language",
+  "displayName": "CYN — Cynaxia Engine",
+  "description": "Soporte completo para CYN (.cyn), el lenguaje de Cynaxia Engine: errores en vivo, autocompletado, ayuda al pasar el ratón, resaltado y snippets.",
+  "version": "0.2.0",
+  "publisher": "mismelpoulout",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mismelpoulout/cynaxia-language.git",
+    "directory": "vscode-cyn"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "keywords": [
+    "cyn",
+    "cynaxia",
+    "game engine",
+    "scripting"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "cyn",
+        "aliases": [
+          "CYN",
+          "cyn"
+        ],
+        "extensions": [
+          ".cyn"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icon.png",
+          "dark": "./icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cyn",
+        "scopeName": "source.cyn",
+        "path": "./syntaxes/cyn.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "cyn",
+        "path": "./snippets/cyn.json"
+      }
+    ],
+    "configuration": {
+      "title": "CYN",
+      "properties": {
+        "cyn.cliPath": {
+          "type": "string",
+          "default": "",
+          "description": "Ruta al ejecutable `cyn` (vacío = autodetectar)."
+        },
+        "cyn.diagnostics.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar errores y avisos mientras escribes."
+        },
+        "cyn.diagnostics.delay": {
+          "type": "number",
+          "default": 400,
+          "description": "Milisegundos de espera tras teclear antes de comprobar."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "cyn.openDocs",
+        "title": "CYN: Abrir documentación"
+      },
+      {
+        "command": "cyn.showWalkthrough",
+        "title": "CYN: Guía de inicio"
+      },
+      {
+        "command": "cyn.checkFile",
+        "title": "CYN: Comprobar archivo actual"
+      },
+      {
+        "command": "cyn.setCliPath",
+        "title": "CYN: Indicar ruta de la herramienta cyn"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "cyn.gettingStarted",
+        "title": "Empezar con CYN",
+        "description": "Escribe tu primer script para Cynaxia Engine.",
+        "steps": [
+          {
+            "id": "intro",
+            "title": "Qué es CYN",
+            "description": "Lenguaje de scripting de Cynaxia Engine.\n[Abrir documentación](command:cyn.openDocs)",
+            "media": {
+              "markdown": "walkthrough/1-intro.md"
+            }
+          },
+          {
+            "id": "complete",
+            "title": "Autocompletado y ayuda",
+            "description": "Escribe `Input.`, `Audio.` o `self.` y pulsa Ctrl+Espacio.",
+            "media": {
+              "markdown": "walkthrough/2-autocomplete.md"
+            }
+          },
+          {
+            "id": "errors",
+            "title": "Errores en vivo",
+            "description": "Compila `cyn` para ver errores del motor.\n[Indicar ruta de cyn](command:cyn.setCliPath)",
+            "media": {
+              "markdown": "walkthrough/3-errors.md"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "license": "MIT",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:cyn"
+  ],
+  "scripts": {
+    "test": "node test/run.js"
+  }
+}

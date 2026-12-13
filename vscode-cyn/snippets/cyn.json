@@ -1,0 +1,23 @@
+{
+  "Clase de nodo": {
+    "prefix": "classnode",
+    "body": ["class ${1:Nombre} extends Node2D {", "\tvar ${2:velocidad}: Float = ${3:100.0}", "", "\tfunc onReady() {", "\t\t$0", "\t}", "", "\tfunc onUpdate(delta: Float) {", "\t}", "}"],
+    "description": "Clase que extiende Node2D con onReady/onUpdate"
+  },
+  "Función": { "prefix": "func", "body": ["func ${1:nombre}(${2:args}) {", "\t$0", "}"], "description": "Declara una función" },
+  "onUpdate": { "prefix": "onupdate", "body": ["func onUpdate(delta: Float) {", "\t$0", "}"], "description": "Se llama cada frame" },
+  "onReady": { "prefix": "onready", "body": ["func onReady() {", "\t$0", "}"], "description": "Se llama al crear la escena" },
+  "onTriggerEnter": { "prefix": "ontrigger", "body": ["func onTriggerEnter(other) {", "\tif other.hasTag(\"${1:player}\") {", "\t\t$0", "\t}", "}"], "description": "Entrada en un trigger" },
+  "Si": { "prefix": "if", "body": ["if ${1:condicion} {", "\t$0", "}"] },
+  "Si / si no": { "prefix": "ifelse", "body": ["if ${1:condicion} {", "\t$2", "} else {", "\t$0", "}"] },
+  "Para cada": { "prefix": "for", "body": ["for ${1:item} in ${2:lista} {", "\t$0", "}"] },
+  "Mientras": { "prefix": "while", "body": ["while ${1:condicion} {", "\t$0", "}"] },
+  "Intentar": { "prefix": "try", "body": ["try {", "\t$1", "} catch ${2:e} {", "\t$0", "}"] },
+  "Movimiento horizontal": { "prefix": "axis", "body": ["var ax = Input.axis(\"left\", \"right\")", "position.x += ax * ${1:speed} * delta"], "description": "Lee el eje izquierda/derecha" },
+  "Tecla pulsada": { "prefix": "pressed", "body": ["if Input.pressed(\"${1:jump}\") {", "\t$0", "}"] },
+  "Cambiar de escena": { "prefix": "scenechange", "body": ["Scene.change(\"${1:escena}\")"] },
+  "Buscar entidad": { "prefix": "scenefind", "body": ["var ${1:e} = Scene.find(\"${2:nombre}\")", "if $1 != null {", "\t$0", "}"] },
+  "Sonido": { "prefix": "audio", "body": ["Audio.play(\"${1:sonido}\", ${2:0.5})"] },
+  "Guardar valor": { "prefix": "save", "body": ["Save.set(\"${1:clave}\", ${2:valor})"] },
+  "Decir (diálogo)": { "prefix": "say", "body": ["say(\"${1:ECO}\", \"${2:linea 1}|${3:linea 2}\", position.x)"], "description": "Abre una caja de diálogo (UMBRA)" }
+}
