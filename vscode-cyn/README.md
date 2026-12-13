@@ -13,6 +13,16 @@ Soporte para **CYN** (`.cyn`), el lenguaje de scripting de [Cynaxia Engine](http
 | **Ir a definición / símbolos** | `F12` y `Ctrl+Shift+O`. |
 | **Resaltado y snippets** | `class`, `onReady`, `onUpdate`, `if`, `for`… |
 
+## Documentación
+
+Guía completa del lenguaje, biblioteca estándar, API del motor, códigos de error y un tutorial de primer juego en el repositorio:
+
+- [Tutorial: tu primer juego](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/tutorial-primer-juego.md)
+- [Guía del lenguaje](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/guia-del-lenguaje.md)
+- [Biblioteca estándar](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/biblioteca-estandar.md)
+- [API del motor](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/api-del-motor.md)
+- [Códigos de error](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/errores.md)
+
 ## Primeros pasos
 
 1. Abre cualquier archivo `.cyn`.

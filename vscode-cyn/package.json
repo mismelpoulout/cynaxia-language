@@ -2,7 +2,7 @@
   "name": "cyn-language",
   "displayName": "CYN — Cynaxia Engine",
   "description": "Soporte completo para CYN (.cyn), el lenguaje de Cynaxia Engine: errores en vivo, autocompletado, ayuda al pasar el ratón, resaltado y snippets.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "mismelpoulout",
   "icon": "icon.png",
   "repository": {
