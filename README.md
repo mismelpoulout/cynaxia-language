@@ -32,6 +32,7 @@ Un script es una clase. El motor llama a `onReady`, `onUpdate`, `onTriggerEnter`
 
 | Documento | Qué encontrarás |
 |---|---|
+| [Video tutorial inicial](docs/video-tutorial.md) | 6 minutos: qué es CYN, cómo surgió, para qué sirve, cómo funciona y su licencia. |
 | [Tutorial: tu primer juego](docs/tutorial-primer-juego.md) | De cero a un plataformas con un peligro nuevo, paso a paso. **Empieza aquí.** |
 | [Guía del lenguaje](docs/guia-del-lenguaje.md) | Variables, tipos, operadores, funciones, clases, errores, eventos. |
 | [Biblioteca estándar](docs/biblioteca-estandar.md) | Funciones globales, `Math`, arrays, diccionarios, texto, `Events`. |
@@ -112,6 +113,8 @@ node tools/gen-engine-api.js       # regenerar la referencia de la API del motor
 
 Si añades una API al motor, actualiza `vscode-cyn/data/api.json` (alimenta el autocompletado **y** la documentación) y regenera `docs/api-del-motor.md`.
 
-## Licencia
+## Licencia y autoría
 
-[MIT](LICENSE)
+CYN es software libre bajo la licencia [MIT](LICENSE).
+
+Copyright © 2026 mismelpoulout.
