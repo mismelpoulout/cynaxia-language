@@ -1,0 +1,12 @@
+func counter() {
+    var c = 0
+    return func() { c += 1; return c }
+}
+let a = counter()
+let b = counter()
+a(); a()
+print(a(), b())
+var x = 1
+let g = func() { return x }
+x = 2
+print(g())

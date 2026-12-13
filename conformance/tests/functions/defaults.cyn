@@ -1,0 +1,4 @@
+func f(a, b = 2) { return a + b }
+print(f(1), f(1, 5))
+func g(n: String = "mundo") -> String { return "hola " + n }
+print(g(), g("Ana"))

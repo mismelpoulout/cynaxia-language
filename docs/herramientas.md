@@ -67,7 +67,7 @@ Más detalles y ajustes en [`vscode-cyn/README.md`](../vscode-cyn/README.md).
 
 ## Usar el lenguaje como librería Swift
 
-El intérprete de CYN es un paquete Swift sin dependencias (ni motor, ni Metal, ni UI):
+La **implementación de referencia** de CYN es un paquete Swift sin dependencias (ni motor, ni Metal, ni UI). CYN no está limitado a Swift: otras implementaciones son posibles ([guía](implementar-cyn.md)).
 
 ```swift
 // Package.swift

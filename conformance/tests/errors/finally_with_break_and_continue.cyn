@@ -1,0 +1,6 @@
+for i in 0..3 {
+    try { if i == 1 { break } print(i) } finally { print("f", i) }
+}
+print("done")
+func g() { for i in 0..2 { try { continue } finally { print("c", i) } } }
+g()

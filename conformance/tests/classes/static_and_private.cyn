@@ -1,0 +1,9 @@
+class A {
+    private var secreto = 42
+    static func crear(n) { return new A() }
+    func revela() { return secreto }
+    private func oculto() { return 1 }
+    func usaOculto() { return oculto() }
+}
+let a = A.crear(1)
+print(a.revela(), a.usaOculto(), type(a))

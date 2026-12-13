@@ -1,0 +1,5 @@
+print({"a": 1} == {"a": 1})
+let d = {}
+print(d == d)
+let e = d
+print(e == d)

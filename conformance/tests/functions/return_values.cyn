@@ -1,0 +1,4 @@
+func nada() { }
+func temprano(n) { if n > 0 { return "pos" } return "no-pos" }
+func vacio() { return }
+print(nada(), temprano(1), temprano(-1), vacio())

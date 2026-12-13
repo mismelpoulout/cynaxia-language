@@ -1,0 +1,5 @@
+try {
+    try { throw "in" } finally { print("fin") }
+    print("no debe llegar")
+} catch e { print("out", e) }
+print("after")

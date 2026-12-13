@@ -1,0 +1,4 @@
+var x = 1
+func f() { x = 5 }
+f()
+print(x)

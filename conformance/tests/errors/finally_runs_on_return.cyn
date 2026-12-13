@@ -1,0 +1,4 @@
+func f() {
+    try { return 1 } finally { print("fin") }
+}
+print(f())

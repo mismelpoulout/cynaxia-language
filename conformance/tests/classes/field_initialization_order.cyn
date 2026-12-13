@@ -1,0 +1,6 @@
+class B { var a = print("B.a") }
+class D extends B {
+    var d = print("D.d")
+    func init() { print("init") }
+}
+new D()

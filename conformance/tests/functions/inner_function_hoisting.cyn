@@ -1,0 +1,5 @@
+func outer() {
+    print(inner())
+    func inner() { return 1 }
+}
+outer()

@@ -256,9 +256,9 @@ public final class Interpreter {
             var result: Flow = .normal
             do {
                 do { result = try execBlock(body, env) }
-                catch let t as ThrownValue { result = try runCatch(name, cb, t.value, env) }
-                catch let e as CYNError where e.diagnostic.code != "R900" && e.diagnostic.code != "R901" {
-                    result = try runCatch(name, cb, .string(e.diagnostic.message), env)
+                catch let t as ThrownValue where cb != nil { result = try runCatch(name, cb!, t.value, env) }
+                catch let e as CYNError where cb != nil && e.diagnostic.code != "R900" && e.diagnostic.code != "R901" {
+                    result = try runCatch(name, cb!, .string(e.diagnostic.message), env)
                 }
             } catch { if let fb = fb { _ = try execBlock(fb, env) }; throw error }
             if let fb = fb { let f = try execBlock(fb, env); if case .normal = f {} else { return f } }

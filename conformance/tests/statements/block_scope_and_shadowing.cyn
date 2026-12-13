@@ -1,0 +1,8 @@
+var a = 1
+{
+    var a = 2
+    print(a)
+}
+print(a)
+for i in 0..2 { var i = 9 }
+print("ok")

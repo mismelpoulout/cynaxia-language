@@ -1,0 +1,10 @@
+class A {
+    var n = 1
+    func get() { return func() { return n } }
+    func f() { return 7 }
+}
+let a = new A()
+let g = a.get()
+a.n = 5
+let m = a.f
+print(g(), m())

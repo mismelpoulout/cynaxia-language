@@ -1,0 +1,3 @@
+import cyn.core
+import cyn.math
+print("ok")

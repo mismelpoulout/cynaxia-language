@@ -1,0 +1,6 @@
+var n = 0
+func f(a = n) { return a }
+n = 5
+print(f())
+n = 7
+print(f())

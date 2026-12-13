@@ -1,0 +1,7 @@
+// comentario de línea
+# comentario estilo shell
+/* comentario
+   de varias líneas */
+print("a") // al final
+print("b") # al final
+print(/* en medio */ "c")

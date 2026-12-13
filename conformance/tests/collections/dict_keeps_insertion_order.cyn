@@ -1,0 +1,5 @@
+let d = {"b": 1, "a": 2}
+d["b"] = 9
+d.remove("b")
+d["b"] = 3
+print(d, d.keys())

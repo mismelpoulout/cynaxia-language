@@ -1,0 +1,2 @@
+print(1 == 1.0, "a" == "a", [1, 2] == [1, 2], null == null)
+print(5 == "5", null == false, 0 == false, 1 != 2)

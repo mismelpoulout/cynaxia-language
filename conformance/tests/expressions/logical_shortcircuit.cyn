@@ -1,0 +1,4 @@
+func boom() { print("boom"); return true }
+print(false and boom())
+print(true or boom())
+print(1 && 2, 0 || "x", null || 3)

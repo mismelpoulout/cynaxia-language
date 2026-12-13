@@ -1,0 +1,9 @@
+Math.seed(1)
+var bien = true
+for i in 0..200 {
+    let r = Math.randomInt(1, 6)
+    if r < 1 or r > 6 { bien = false }
+    let f = Math.random()
+    if f < 0.0 or f >= 1.0 { bien = false }
+}
+print(bien, Math.randomInt(5, 5))

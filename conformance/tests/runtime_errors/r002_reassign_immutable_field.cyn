@@ -1,0 +1,3 @@
+class A { let k = 1 }
+let a = new A()
+a.k = 2

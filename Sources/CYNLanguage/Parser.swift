@@ -139,13 +139,13 @@ public struct Parser {
             case "continue": _ = next(); return S(.cont)
             case "throw": _ = next(); return S(.throwS(try expression()))
             case "try":
-                _ = next(); let b = try block(); var name: String? = nil; var cb: [Stmt] = []; var fb: [Stmt]? = nil
+                _ = next(); let b = try block(); var name: String? = nil; var cb: [Stmt]? = nil; var fb: [Stmt]? = nil
                 if eatKw("catch") {
                     if eatOp("(") { name = try ident(); try expectOp(")") } else if case .ident(let n) = cur.kind { _ = next(); name = n }
                     cb = try block()
                 }
                 if eatKw("finally") { fb = try block() }
-                if name == nil && cb.isEmpty && fb == nil { throw err("'try' requiere 'catch' o 'finally'", t, code: "P004") }
+                if cb == nil && fb == nil { throw err("'try' requiere 'catch' o 'finally'", t, code: "P004") }
                 return S(.tryS(b, name, cb, fb))
             case "emit":
                 _ = next(); let n = try memberName(); var args: [Expr] = []

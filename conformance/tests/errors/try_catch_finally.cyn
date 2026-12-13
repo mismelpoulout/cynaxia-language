@@ -1,0 +1,3 @@
+try { throw "boom" } catch e { print("capturado:", e) } finally { print("siempre") }
+try { throw {"c": 1} } catch (e) { print(e["c"]) }
+try { print("sin error") } catch e { print("no") } finally { print("fin") }

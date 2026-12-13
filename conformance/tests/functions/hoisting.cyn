@@ -1,0 +1,4 @@
+print(f(2))
+func f(a) { return a * 2 }
+let o = new C()
+class C { func init() { print("C creada") } }

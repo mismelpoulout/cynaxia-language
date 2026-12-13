@@ -1,0 +1,2 @@
+func t(v) { if v { return "T" } return "F" }
+print(t(0), t(1), t(0.0), t(""), t("a"), t([]), t({}), t(null), t(false), t(true))

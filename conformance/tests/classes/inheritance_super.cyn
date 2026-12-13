@@ -1,0 +1,13 @@
+class Animal {
+    var nombre = ""
+    var sonido = "..."
+    func init(n) { nombre = n }
+    func habla() { print(nombre + " dice " + sonido) }
+}
+class Perro extends Animal {
+    func init(n) { super.init(n); sonido = "guau" }
+    func habla() { super.habla(); print("(mueve la cola)") }
+}
+let p = new Perro("Rex")
+p.habla()
+print(instanceOf(p, Animal), instanceOf(p, Perro), instanceOf(new Animal("x"), Perro), type(p))

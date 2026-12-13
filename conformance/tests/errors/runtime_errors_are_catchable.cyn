@@ -1,0 +1,4 @@
+try { var z = 1 / 0 } catch e { print("division:", type(e)) }
+try { [1][5] } catch e { print("indice:", type(e)) }
+try { int("abc") } catch e { print("conversion") }
+print("ok")

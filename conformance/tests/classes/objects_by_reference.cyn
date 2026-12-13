@@ -1,0 +1,5 @@
+class P { var v = 1 }
+let a = new P()
+let b = a
+b.v = 9
+print(a.v, a == b, a == new P())

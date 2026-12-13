@@ -1,0 +1,2 @@
+print(int("42"), int(3.9), int(-3.9), int(true), float("1.5"), float(2), str(5), str(true))
+print(type(1), type(1.5), type("s"), type([]), type({}), type(null), type(true))

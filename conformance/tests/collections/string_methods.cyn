@@ -1,0 +1,5 @@
+let s = "  Hola Mundo "
+print(s.length, s.trim(), s.trim().upper(), s.trim().lower())
+print(s.contains("Mundo"), s.contains("x"), s.trim().startsWith("Ho"), s.trim().endsWith("do"))
+print(s.replace("o", "0"), s.trim().split(" "), "abc".split(""))
+print("abcdef".substring(1, 4), "abc".substring(0, 0) == "")

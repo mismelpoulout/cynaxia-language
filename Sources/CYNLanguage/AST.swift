@@ -44,7 +44,7 @@ public final class Stmt: @unchecked Sendable {
         case funcDecl(FuncDecl)
         case classDecl(ClassDecl)
         case importS([String])
-        case tryS([Stmt], String?, [Stmt], [Stmt]?)
+        case tryS([Stmt], String?, [Stmt]?, [Stmt]?)   // cuerpo, variable del catch, cuerpo del catch (nil = sin cláusula catch), finally
         case throwS(Expr)
         case emit(String, [Expr])
         case onS(String, [Param], [Stmt])

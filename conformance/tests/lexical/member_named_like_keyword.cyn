@@ -1,0 +1,2 @@
+let d = {"on": 1}
+print(d["on"])

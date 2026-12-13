@@ -1,0 +1,3 @@
+class B { private var s = 1 }
+class D extends B { func g() { return s } }
+print(new D().g())

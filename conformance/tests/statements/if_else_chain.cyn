@@ -1,0 +1,4 @@
+func f(n) {
+    if n > 10 { return "big" } else if n > 5 { return "mid" } else { return "small" }
+}
+print(f(20), f(7), f(1))

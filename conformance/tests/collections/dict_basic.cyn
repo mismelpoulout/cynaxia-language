@@ -1,0 +1,7 @@
+let d = {"a": 1, "b": 2}
+d["c"] = 3
+print(d, d.count, d.keys(), d.values())
+print(d.has("a"), d.has("z"), d["z"])
+print(d.remove("a"), d.remove("z"), d)
+let e = {1: "uno", true: "si"}
+print(e[1], e[true])

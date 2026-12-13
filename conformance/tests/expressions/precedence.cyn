@@ -1,0 +1,2 @@
+print(1 + 2 * 3 - 4 / 2, 2 * (3 + 4), -2 * 3, not true or true)
+print(1 < 2 == true, 1 + 1 == 2 and 2 * 2 == 4)

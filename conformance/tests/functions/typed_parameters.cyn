@@ -1,0 +1,4 @@
+func f(a: Int) -> Int { return a * 2 }
+func h(x: Float) { return x }
+func s(t: String?) { return t }
+print(f(4), h(2), s(null), s("x"))

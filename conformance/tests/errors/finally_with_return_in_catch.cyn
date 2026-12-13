@@ -1,0 +1,4 @@
+func f() {
+    try { throw "a" } catch e { return "catch" } finally { print("fin") }
+}
+print(f())

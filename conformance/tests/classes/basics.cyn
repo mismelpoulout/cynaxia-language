@@ -1,0 +1,12 @@
+class Animal {
+    var nombre: String = ""
+    var sonido = "..."
+    func init(n) { nombre = n }
+    func habla() { print(nombre + " dice " + sonido) }
+    func renombra(nombre) { self.nombre = nombre }
+}
+let a = new Animal("Gato")
+a.habla()
+a.renombra("Tom")
+a.habla()
+print(a.nombre, type(a), instanceOf(a, Animal))

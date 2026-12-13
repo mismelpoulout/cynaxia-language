@@ -1,6 +1,8 @@
 # CYN — el lenguaje de scripting de Cynaxia Engine
 
-**CYN** (`.cyn`) es un lenguaje de scripting pequeño, de tipado opcional y orientado a objetos, diseñado para escribir la lógica de videojuegos 2D. Es el lenguaje de [Cynaxia Engine](https://github.com/mismelpoulout/cynaxia-engine), un motor 2D para macOS e iOS (Swift + Metal) con editor propio. Este repositorio contiene **el lenguaje como librería Swift independiente** y **la extensión de VS Code**.
+**CYN** (`.cyn`) es un lenguaje de scripting pequeño, de tipado opcional y orientado a objetos, diseñado para escribir la lógica de videojuegos 2D. Es el lenguaje de [Cynaxia Engine](https://github.com/mismelpoulout/cynaxia-engine), un motor 2D para macOS e iOS (Swift + Metal) con editor propio. Este repositorio contiene la **especificación del lenguaje**, una **suite de conformidad** que cualquier implementación puede usar, la **implementación de referencia en Swift** y la **extensión de VS Code**.
+
+> **CYN es un lenguaje, no una librería de Swift.** Su comportamiento lo define la [especificación](docs/especificacion.md); Swift es solo la implementación de referencia. Cualquiera puede implementar CYN para Android, Windows, Linux, la web u otro lenguaje y comprobar que lo hace bien con la [suite de conformidad](conformance/README.md). Mira [Implementar CYN en otra plataforma](docs/implementar-cyn.md).
 
 ```cyn
 class Player extends Character2D {
@@ -33,6 +35,8 @@ Un script es una clase. El motor llama a `onReady`, `onUpdate`, `onTriggerEnter`
 | Documento | Qué encontrarás |
 |---|---|
 | [Video tutorial inicial](docs/video-tutorial.md) | 6 minutos: qué es CYN, cómo surgió, para qué sirve, cómo funciona y su licencia. |
+| [Especificación del lenguaje](docs/especificacion.md) | Definición formal: léxico, gramática, semántica, errores, interfaz con el anfitrión. |
+| [Implementar CYN en otra plataforma](docs/implementar-cyn.md) | Cómo crear una implementación para Android, Windows, Linux, web u otro lenguaje. |
 | [Tutorial: tu primer juego](docs/tutorial-primer-juego.md) | De cero a un plataformas con un peligro nuevo, paso a paso. **Empieza aquí.** |
 | [Guía del lenguaje](docs/guia-del-lenguaje.md) | Variables, tipos, operadores, funciones, clases, errores, eventos. |
 | [Biblioteca estándar](docs/biblioteca-estandar.md) | Funciones globales, `Math`, arrays, diccionarios, texto, `Events`. |
@@ -97,8 +101,9 @@ Incluye lexer, parser, comprobador de tipos (`Checker`), formateador, intérpret
 
 | Ruta | Contenido |
 |---|---|
-| `Sources/CYNLanguage` | Lexer, parser, `Checker`, `Formatter`, intérprete y biblioteca estándar. |
-| `Tests/CYNLanguageTests` | 28 pruebas del lenguaje (`swift test`). |
+| `Sources/CYNLanguage` | **Implementación de referencia (Swift)**: lexer, parser, `Checker`, `Formatter`, intérprete y biblioteca estándar. |
+| `conformance/` | **Suite de conformidad** independiente de Swift (117 programas con su salida esperada) y su `run.sh`. |
+| `Tests/CYNLanguageTests` | Pruebas de la implementación de referencia, incluida la suite de conformidad (`swift test`). |
 | `vscode-cyn/` | Extensión de VS Code (gramática, snippets, diagnósticos, autocompletado) y su `.vsix`. |
 | `docs/` | Documentación. `api-del-motor.md` se genera con `node tools/gen-engine-api.js` desde `vscode-cyn/data/api.json`. |
 | `tools/` | Utilidades de mantenimiento. |
@@ -106,7 +111,8 @@ Incluye lexer, parser, comprobador de tipos (`Checker`), formateador, intérpret
 ## Contribuir
 
 ```sh
-swift test                         # pruebas del lenguaje
+swift test                         # pruebas del lenguaje + suite de conformidad
+conformance/run.sh <ejecutable>    # suite de conformidad contra cualquier implementación
 node vscode-cyn/test/run.js        # pruebas de la extensión
 node tools/gen-engine-api.js       # regenerar la referencia de la API del motor
 ```

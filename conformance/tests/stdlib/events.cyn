@@ -1,0 +1,9 @@
+on ping(a) { print("on 1", a) }
+on ping(a) { print("on 2", a) }
+emit ping(7)
+emit nadie(1)
+Events.on("x", func(v, w) { print("x", v, w) })
+Events.emit("x", 1, 2)
+Events.clear()
+Events.emit("x", 3, 4)
+print("fin")

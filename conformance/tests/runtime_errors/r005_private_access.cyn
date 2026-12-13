@@ -1,0 +1,3 @@
+class A { private var s = 1 }
+let a = new A()
+print(a.s)

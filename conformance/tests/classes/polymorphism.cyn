@@ -1,0 +1,9 @@
+class Forma { func area() { return 0 } }
+class Cuadrado extends Forma {
+    var l = 2
+    func area() { return l * l }
+}
+class Circulo extends Forma {
+    func area() { return 3 }
+}
+for f in [new Forma(), new Cuadrado(), new Circulo()] { print(f.area()) }

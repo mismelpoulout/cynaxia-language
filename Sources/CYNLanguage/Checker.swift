@@ -88,7 +88,9 @@ public final class Checker {
             switch s.kind {
             case .ret, .throwS: return true
             case .ifS(_, let t, let e): if let e = e, alwaysReturns(t) && alwaysReturns(e) { return true }
-            case .tryS(let body, _, let cb, _): if alwaysReturns(body) && alwaysReturns(cb) { return true }
+            case .tryS(let body, _, let cb, let fb):
+                if let fb = fb, alwaysReturns(fb) { return true }
+                if alwaysReturns(body) && (cb.map(alwaysReturns) ?? true) { return true }
             default: break
             }
         }
@@ -119,7 +121,7 @@ public final class Checker {
         case .importS: break
         case .tryS(let b, let n, let cb, let fb):
             block(b)
-            scoped { if let n = n { scopes[scopes.count - 1][n] = true }; block(cb) }
+            if let cb = cb { scoped { if let n = n { scopes[scopes.count - 1][n] = true }; block(cb) } }
             if let fb = fb { block(fb) }
         case .throwS(let e): expr(e)
         case .emit(_, let args): args.forEach { expr($0) }

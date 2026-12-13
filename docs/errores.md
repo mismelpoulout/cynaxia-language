@@ -6,6 +6,8 @@ Cada diagnóstico de CYN tiene un **código** (`P001`), una **gravedad** (`error
 b.cyn:23:18: error[R082]: Índice -1 fuera de rango (tamaño 4)
 ```
 
+Estos códigos forman parte de la [especificación](especificacion.md#14-diagnósticos): toda implementación conforme debe usarlos.
+
 La primera letra indica **cuándo** se detecta:
 
 | Letra | Fase | Cuándo |

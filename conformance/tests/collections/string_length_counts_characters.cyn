@@ -1,0 +1,1 @@
+print("é".length, "añb".length, len("abc"))

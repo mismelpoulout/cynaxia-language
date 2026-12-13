@@ -1,0 +1,4 @@
+let a = [3, 1, 2]
+print(a.sort(), a, a.reverse(), a)
+print([3, 1, 2].sort(func(x, y) { return x > y }))
+print(["b", "a", "c"].sort())

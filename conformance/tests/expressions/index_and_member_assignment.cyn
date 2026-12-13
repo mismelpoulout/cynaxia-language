@@ -1,0 +1,7 @@
+let a = [1, 2, 3]
+a[1] = 9
+print(a)
+let d = {"k": 1}
+d["k"] += 1
+d["n"] = 0
+print(d)

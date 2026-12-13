@@ -2,6 +2,8 @@
 
 CYN es un lenguaje de scripting pequeño, tipado de forma opcional y orientado a objetos. Está pensado para escribir la lógica de videojuegos 2D en [Cynaxia Engine](https://github.com/mismelpoulout/cynaxia-engine), pero el lenguaje en sí (esta guía) funciona sin el motor: lo único que cambia es qué módulos globales existen (`Input`, `Scene`, `Audio`…, ver la [API del motor](api-del-motor.md)).
 
+La definición formal y completa está en la [especificación](especificacion.md); esta guía es la versión didáctica.
+
 Todos los ejemplos de esta guía se han ejecutado con `cyn run`. Los comentarios `// → …` muestran lo que imprime cada línea.
 
 ## Índice
@@ -294,7 +296,7 @@ try { var z = 1 / 0 } catch (err) { print(err) }    // → División por cero
 
 - `throw` acepta cualquier valor (texto, número, diccionario…).
 - `catch` recibe el valor lanzado, o el **mensaje** del error si lo produjo el propio lenguaje.
-- `finally` se ejecuta siempre. Un `try` necesita `catch` o `finally` (`P004`).
+- `finally` se ejecuta siempre. Un `try` necesita `catch` o `finally` (`P004`); sin `catch`, el error sigue propagándose después del `finally`.
 - Un `throw` que nadie captura termina el script con el error `R200`.
 - `assert(condicion, "mensaje")` lanza si la condición es falsa. Es la base de las pruebas con `cyn test`.
 - Los errores de **límite** (`R900`, `R901`) no se pueden capturar con `catch`: ver [límites](#límites-de-ejecución).

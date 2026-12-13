@@ -1,0 +1,2 @@
+print("antes")
+print(1 / 0)

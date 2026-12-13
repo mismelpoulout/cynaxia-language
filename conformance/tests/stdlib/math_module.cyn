@@ -1,0 +1,2 @@
+print(Math.sqrt(16), Math.pow(2, 10), Math.lerp(0, 10, 0.5), Math.sin(0), Math.cos(0))
+print(Math.pi > 3.14, Math.pi < 3.15, Math.atan2(0, 1))
