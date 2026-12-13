@@ -34,7 +34,7 @@ Un script es una clase. El motor llama a `onReady`, `onUpdate`, `onTriggerEnter`
 
 | Documento | Qué encontrarás |
 |---|---|
-| [Video tutorial inicial](docs/video-tutorial.md) | 6 minutos: qué es CYN, cómo surgió, para qué sirve, cómo funciona y su licencia. |
+| [Video tutorial inicial](docs/video-tutorial.md) | 7 minutos: qué es CYN, cómo surgió, para qué sirve, cómo funciona y su licencia. |
 | [Especificación del lenguaje](docs/especificacion.md) | Definición formal: léxico, gramática, semántica, errores, interfaz con el anfitrión. |
 | [Implementar CYN en otra plataforma](docs/implementar-cyn.md) | Cómo crear una implementación para Android, Windows, Linux, web u otro lenguaje. |
 | [Tutorial: tu primer juego](docs/tutorial-primer-juego.md) | De cero a un plataformas con un peligro nuevo, paso a paso. **Empieza aquí.** |

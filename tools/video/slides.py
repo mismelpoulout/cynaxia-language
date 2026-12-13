@@ -66,14 +66,14 @@ d.text((W//2,640),'github.com/mismelpoulout/cynaxia-language',font=M(24),fill=AC
 slides.append(im)
 # 2 qué es
 im,d=base('¿Qué es CYN?',2,TOTAL)
-bullets(d,['Un lenguaje de programación pequeño, pensado para escribir la lógica de videojuegos 2D.','Orientado a objetos, con sintaxis de llaves y tipado opcional.','Es el lenguaje de Cynaxia Engine: un motor 2D para macOS e iOS hecho con Swift y Metal.','Los archivos terminan en .cyn'],y=170)
+bullets(d,['Un lenguaje de programación pequeño, pensado para escribir la lógica de videojuegos 2D.','Orientado a objetos, con sintaxis de llaves y tipado opcional.','Es el lenguaje de Cynaxia Engine: un motor 2D para macOS e iOS hecho con Swift y Metal.','Es un lenguaje abierto: lo define una especificación, no depende de Swift.','Los archivos terminan en .cyn'],y=170)
 slides.append(im)
 # 3 cómo surgió
 im,d=base('¿Cómo surgió?',3,TOTAL)
 steps=[('11 dic 2026','Primer commit: el lenguaje CYN, el núcleo del motor y la herramienta cyn.'),
 ('Después','Plantilla CYN Adventure, editor visual y render Metal.'),
 ('UMBRA','Un juego completo escrito en CYN para ponerlo a prueba.'),
-('Hoy','El lenguaje es una librería independiente, con extensión para VS Code y documentación.')]
+('Hoy','Especificación abierta, implementación de referencia en Swift, suite de conformidad, extensión de VS Code y documentación.')]
 y=160
 for a,b in steps:
     d.rounded_rectangle([64,y,300,y+80],radius=14,fill=(28,34,46)); d.text((182,y+40),a,font=F(28,True),fill=ACC2,anchor='mm')
@@ -124,16 +124,16 @@ except Exception as e: print('no screen',e)
 slides.append(im)
 # 8 herramientas
 im,d=base('Herramientas',8,TOTAL)
-bullets(d,['cyn: ejecuta, comprueba y formatea scripts; valida y prueba proyectos.','Editor de Cynaxia Engine: botón Ejecutar para probar el juego.','Extensión de VS Code: errores en vivo, autocompletado y ayuda.','Usable desde Swift como librería: import CYNLanguage.'],y=170)
+bullets(d,['cyn: ejecuta, comprueba y formatea scripts; valida y prueba proyectos.','Editor de Cynaxia Engine: botón Ejecutar para probar el juego.','Extensión de VS Code: errores en vivo, autocompletado y ayuda.','Implementación de referencia en Swift; otras implementaciones son posibles.'],y=170)
 d.text((64,600),'cyn run hola.cyn      cyn check juego.cyn      cyn test MiJuego',font=M(26),fill=ACC2)
 slides.append(im)
 # 9 open source
 im,d=base('Código abierto',9,TOTAL)
-bullets(d,['Licencia MIT: puedes usarlo, modificarlo y distribuirlo, incluso en proyectos comerciales, conservando el aviso de copyright.','Autoría: Copyright © 2026 mismelpoulout.','Lenguaje y extensión de VS Code: github.com/mismelpoulout/cynaxia-language','Motor y editor: github.com/mismelpoulout/cynaxia-engine','Se aceptan issues y contribuciones.'],y=150,size=28,gap=16)
+bullets(d,['Licencia MIT: puedes usarlo, modificarlo y distribuirlo, incluso en proyectos comerciales, conservando el aviso de copyright.','Autoría: Copyright © 2026 mismelpoulout.','Lenguaje y extensión de VS Code: github.com/mismelpoulout/cynaxia-language','Motor y editor: github.com/mismelpoulout/cynaxia-engine','Se aceptan issues y contribuciones; cualquiera puede crear su propia implementación.'],y=150,size=28,gap=16)
 slides.append(im)
 # 10 siguientes pasos
 im,d=base('Siguientes pasos',10,TOTAL)
-bullets(d,['Sigue el tutorial: tu primer juego en CYN.','Lee la guía del lenguaje y la biblioteca estándar.','Consulta la API del motor y los códigos de error.','Todo está en la carpeta docs del repositorio.'],y=170)
+bullets(d,['Sigue el tutorial: tu primer juego en CYN.','Lee la guía del lenguaje y la biblioteca estándar.','Consulta la API del motor y los códigos de error.','¿Otra plataforma? Lee la especificación y usa la suite de conformidad.','Todo está en la carpeta docs del repositorio.'],y=170)
 d.text((64,600),'github.com/mismelpoulout/cynaxia-language/tree/main/docs',font=M(26),fill=ACC2)
 slides.append(im)
 for i,s in enumerate(slides,1): s.save(f'slide{i:02d}.png')

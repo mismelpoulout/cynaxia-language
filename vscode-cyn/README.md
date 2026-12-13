@@ -21,6 +21,7 @@ Guía completa del lenguaje, biblioteca estándar, API del motor, códigos de er
 - [Guía del lenguaje](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/guia-del-lenguaje.md)
 - [Biblioteca estándar](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/biblioteca-estandar.md)
 - [API del motor](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/api-del-motor.md)
+- [Especificación del lenguaje](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/especificacion.md) y [cómo implementar CYN en otra plataforma](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/implementar-cyn.md)
 - [Códigos de error](https://github.com/mismelpoulout/cynaxia-language/blob/main/docs/errores.md)
 
 ## Primeros pasos

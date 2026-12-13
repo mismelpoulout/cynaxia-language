@@ -1,6 +1,6 @@
 # Video tutorial inicial
 
-**[▶ Ver el video: `docs/media/cyn-introduccion.mp4`](media/cyn-introduccion.mp4)** (6 min, español, 1280×720)
+**[▶ Ver el video: `docs/media/cyn-introduccion.mp4`](media/cyn-introduccion.mp4)** (unos 7 min, español, 1280×720)
 
 Presentación básica de CYN: qué es, cómo surgió, para qué sirve, cómo funciona y bajo qué licencia se distribuye. Está pensado como primer contacto antes de seguir el [tutorial escrito](tutorial-primer-juego.md).
 
@@ -31,10 +31,10 @@ Presentación básica de CYN: qué es, cómo surgió, para qué sirve, cómo fun
 Hola, y bienvenido al tutorial inicial de C Y N, el lenguaje de scripting de Cynaxia Engine. En unos minutos vas a saber qué es, cómo surgió, para qué sirve, cómo funciona, y bajo qué licencia puedes usarlo.
 
 ### Diapositiva 2
-C Y N es un lenguaje de programación pequeño, pensado para escribir la lógica de videojuegos en dos dimensiones. Es orientado a objetos, usa llaves como Swift o JavaScript, y sus tipos son opcionales. Es el lenguaje de Cynaxia Engine, un motor dos de para macOS e iOS hecho con Swift y Metal. Sus archivos terminan en punto cyn.
+C Y N es un lenguaje de programación pequeño, pensado para escribir la lógica de videojuegos en dos dimensiones. Es orientado a objetos, usa llaves como Swift o JavaScript, y sus tipos son opcionales. Es el lenguaje de Cynaxia Engine, un motor dos de para macOS e iOS hecho con Swift y Metal. Pero C Y N es un lenguaje abierto: su comportamiento está definido en una especificación, y no depende de Swift. Sus archivos terminan en punto cyn.
 
 ### Diapositiva 3
-¿Cómo surgió? El proyecto nació dentro del propio motor. El primer commit del repositorio, el once de diciembre de dos mil veintiséis, ya incluía el lenguaje, el núcleo del motor y la herramienta de línea de comandos. Después llegaron la plantilla de plataformas C Y N Adventure, el editor visual y el renderizador Metal. Para ponerlo a prueba se escribió un juego completo con él, llamado Umbra. Y hoy el lenguaje es una librería independiente, con extensión para Visual Studio Code y documentación.
+¿Cómo surgió? El proyecto nació dentro del propio motor. El primer commit del repositorio, el once de diciembre de dos mil veintiséis, ya incluía el lenguaje, el núcleo del motor y la herramienta de línea de comandos. Después llegaron la plantilla de plataformas C Y N Adventure, el editor visual y el renderizador Metal. Para ponerlo a prueba se escribió un juego completo con él, llamado Umbra. Y hoy el lenguaje tiene su propia especificación abierta, una implementación de referencia en Swift, una suite de pruebas de conformidad, extensión para Visual Studio Code y documentación.
 
 ### Diapositiva 4
 ¿Para qué sirve? Para definir el comportamiento de cada entidad del juego: el jugador, los enemigos, las monedas, las puertas o la interfaz. Para reaccionar a eventos, como entrar en una zona, chocar con algo o pulsar un botón. Para controlar la cámara, el audio, las escenas, la iluminación y los datos guardados. Y también para probar tu lógica con pruebas automáticas, sin abrir el juego.
@@ -49,13 +49,13 @@ En C Y N, un script es una clase. Aquí ves un jugador que extiende Character2D.
 Así se ve dentro del editor de Cynaxia Engine. Pulsas el botón Ejecutar y pruebas el juego sin salir del editor. Los errores de tus scripts aparecen en la pestaña Problemas, con el archivo y la línea.
 
 ### Diapositiva 8
-Tienes varias herramientas. La herramienta cyn ejecuta, comprueba y formatea scripts, y valida y prueba proyectos completos. El editor te deja probar el juego con un clic. La extensión de Visual Studio Code te muestra errores mientras escribes, con autocompletado y ayuda. Y si programas en Swift, puedes usar el lenguaje como librería con import C Y N Language.
+Tienes varias herramientas. La herramienta cyn ejecuta, comprueba y formatea scripts, y valida y prueba proyectos completos. El editor te deja probar el juego con un clic. La extensión de Visual Studio Code te muestra errores mientras escribes, con autocompletado y ayuda. La implementación de referencia está escrita en Swift y puede usarse como librería, pero otras implementaciones son posibles.
 
 ### Diapositiva 9
-C Y N es software de código abierto. Se distribuye con la licencia M I T: puedes usarlo, modificarlo y distribuirlo, incluso en proyectos comerciales, siempre que conserves el aviso de copyright. La autoría es de mismelpoulout, copyright dos mil veintiséis. El lenguaje y la extensión están en el repositorio cynaxia-language, y el motor y el editor en cynaxia-engine, ambos en GitHub. Se aceptan reportes y contribuciones.
+C Y N es software de código abierto. Se distribuye con la licencia M I T: puedes usarlo, modificarlo y distribuirlo, incluso en proyectos comerciales, siempre que conserves el aviso de copyright. La autoría es de mismelpoulout, copyright dos mil veintiséis. El lenguaje y la extensión están en el repositorio cynaxia-language, y el motor y el editor en cynaxia-engine, ambos en GitHub. Se aceptan reportes y contribuciones, y cualquiera puede crear su propia implementación del lenguaje.
 
 ### Diapositiva 10
-Para seguir, abre la carpeta docs del repositorio. Empieza con el tutorial de tu primer juego, y después lee la guía del lenguaje, la biblioteca estándar, la API del motor y la página de códigos de error. Gracias por ver este video, y feliz programación.
+Para seguir, abre la carpeta docs del repositorio. Empieza con el tutorial de tu primer juego, y después lee la guía del lenguaje, la biblioteca estándar, la API del motor y la página de códigos de error. Si quieres llevar C Y N a otra plataforma, como Android, Windows o Linux, lee la especificación y la guía para implementadores, y usa la suite de conformidad para comprobar tu trabajo. Gracias por ver este video, y feliz programación.
 
 ## Regenerar el video
 

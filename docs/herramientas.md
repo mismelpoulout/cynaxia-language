@@ -98,5 +98,5 @@ Así es exactamente como lo usa Cynaxia Engine para registrar `Input`, `Scene`, 
 ## Pruebas del propio lenguaje
 
 ```sh
-swift test      # 28 pruebas del lenguaje
+swift test      # pruebas del lenguaje + suite de conformidad (117 programas)
 ```
