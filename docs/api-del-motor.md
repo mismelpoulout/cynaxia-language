@@ -203,32 +203,39 @@ Bus de eventos entre scripts.
 
 | Firma | Descripción |
 |---|---|
-| `name: String` | Nombre de la entidad. |
-| `position: Vec2` | Posición en el mundo (x, y). |
-| `localPosition: Vec2` | Posición relativa al padre. |
-| `scale: Vec2` | Escala. |
-| `rotation: Float` | Rotación en radianes. |
-| `visible: Bool` | Visibilidad del sprite. |
-| `active: Bool` | Si está activa (se actualiza y se dibuja). |
-| `text: String` | Texto (si la entidad tiene componente de texto). |
-| `frame: Int` | Fotograma del sprite. |
-| `velocity: Vec2` | Velocidad (si tiene cuerpo físico). |
-| `isGrounded: Bool` | ¿Está en el suelo? |
-| `gravityScale: Float` | Escala de gravedad. |
-| `lightRadius: Float` | Radio de su luz. |
-| `lightDirection: Float` | Dirección de su luz (grados). |
-| `destroy()` | Elimina la entidad. |
-| `hasTag(etiqueta: String) -> Bool` | ¿Tiene esa etiqueta? |
-| `addTag(etiqueta: String)` | Añade una etiqueta. |
-| `playAnimation(nombre: String)` | Reproduce una animación. |
-| `setColor(r, g, b)` | Tinte del sprite (0…1). |
-| `setSize(ancho, alto)` | Tamaño del sprite. |
-| `setLightColor(r, g, b)` | Color de su luz. |
-| `overlapping() -> Array` | Entidades que la tocan ahora. |
-| `probe(dx, dy) -> Array` | Entidades que tocaría si se desplazara (dx, dy), sin moverla. |
-| `moveAndSlide(delta: Float)` | Mueve el cuerpo físico con colisiones y gravedad. |
-| `clone() -> Node2D` | Duplica la entidad. |
+| `name: String` | Nombre de la entidad. [solo lectura] |
+| `position: Vec2` | Posición en el mundo. |
+| `localPosition: Vec2` | Posición relativa al padre (asigna x e y). |
+| `scale: Vec2` | Escala local (asigna x e y). |
+| `rotation: Float` | Rotación local en radianes. |
+| `visible: Bool` | Muestra u oculta el sprite. |
+| `text: String` | Texto del componente de texto. |
+| `frame: Int` | Fotograma actual del sprite. |
+| `active: Bool` | Activa o desactiva la entidad. |
+| `colliderWidth: Float` | Ancho del colisionador rectangular. |
+| `colliderHeight: Float` | Alto del colisionador rectangular. |
+| `colliderOffsetY: Float` | Desplazamiento vertical del colisionador. |
+| `collisionLayer: Int` | Capa de colisión. |
+| `emitting: Bool` | Activa la emisión de partículas. |
+| `lightOn: Bool` | Enciende o apaga la luz. |
+| `lightIntensity: Float` | Intensidad de la luz (≥ 0). |
+| `lightRadius: Float` | Radio de la luz (≥ 1). |
+| `lightDirection: Float` | Dirección del foco en radianes. |
+| `velocity: Vec2` | Velocidad del cuerpo físico. (solo Character2D) |
+| `isGrounded: Bool` | true si el cuerpo toca el suelo. (solo Character2D) [solo lectura] |
+| `gravityScale: Float` | Multiplicador de gravedad. (solo Character2D) |
+| `destroy()` | Destruye la entidad. |
+| `hasTag(tag: String) -> Bool` | Indica si tiene la etiqueta. |
+| `addTag(tag: String)` | Añade una etiqueta. |
+| `playAnimation(name: String)` | Reproduce un clip de animación. |
+| `overlapping() -> Array` | Entidades que se solapan con esta. |
+| `probe(dx: Float, dy: Float) -> Array` | Entidades que tocaría desplazada (dx, dy), sin moverla. |
+| `clone() -> entity` | Crea una copia de la entidad. |
+| `setColor(r, g, b)` | Tiñe el sprite. |
+| `setSize(w, h)` | Cambia el tamaño del sprite. |
 | `burst(n: Int)` | Emite n partículas de golpe. |
+| `setLightColor(r, g, b)` | Cambia el color de la luz. |
+| `moveAndSlide(dt: Float)` | Mueve el cuerpo físico resolviendo colisiones. (solo Character2D) |
 
 ## Tipos del motor
 

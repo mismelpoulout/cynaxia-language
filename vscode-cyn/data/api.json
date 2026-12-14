@@ -755,157 +755,199 @@
       "name": "name",
       "kind": "prop",
       "sig": "name: String",
-      "doc": "Nombre de la entidad."
+      "doc": "Nombre de la entidad. [solo lectura]"
     },
     {
       "name": "position",
       "kind": "prop",
       "sig": "position: Vec2",
-      "doc": "Posición en el mundo (x, y)."
+      "doc": "Posición en el mundo."
     },
     {
       "name": "localPosition",
       "kind": "prop",
       "sig": "localPosition: Vec2",
-      "doc": "Posición relativa al padre."
+      "doc": "Posición relativa al padre (asigna x e y)."
     },
     {
       "name": "scale",
       "kind": "prop",
       "sig": "scale: Vec2",
-      "doc": "Escala."
+      "doc": "Escala local (asigna x e y)."
     },
     {
       "name": "rotation",
       "kind": "prop",
       "sig": "rotation: Float",
-      "doc": "Rotación en radianes."
+      "doc": "Rotación local en radianes."
     },
     {
       "name": "visible",
       "kind": "prop",
       "sig": "visible: Bool",
-      "doc": "Visibilidad del sprite."
-    },
-    {
-      "name": "active",
-      "kind": "prop",
-      "sig": "active: Bool",
-      "doc": "Si está activa (se actualiza y se dibuja)."
+      "doc": "Muestra u oculta el sprite."
     },
     {
       "name": "text",
       "kind": "prop",
       "sig": "text: String",
-      "doc": "Texto (si la entidad tiene componente de texto)."
+      "doc": "Texto del componente de texto."
     },
     {
       "name": "frame",
       "kind": "prop",
       "sig": "frame: Int",
-      "doc": "Fotograma del sprite."
+      "doc": "Fotograma actual del sprite."
     },
     {
-      "name": "velocity",
+      "name": "active",
       "kind": "prop",
-      "sig": "velocity: Vec2",
-      "doc": "Velocidad (si tiene cuerpo físico)."
+      "sig": "active: Bool",
+      "doc": "Activa o desactiva la entidad."
     },
     {
-      "name": "isGrounded",
+      "name": "colliderWidth",
       "kind": "prop",
-      "sig": "isGrounded: Bool",
-      "doc": "¿Está en el suelo?"
+      "sig": "colliderWidth: Float",
+      "doc": "Ancho del colisionador rectangular."
     },
     {
-      "name": "gravityScale",
+      "name": "colliderHeight",
       "kind": "prop",
-      "sig": "gravityScale: Float",
-      "doc": "Escala de gravedad."
+      "sig": "colliderHeight: Float",
+      "doc": "Alto del colisionador rectangular."
+    },
+    {
+      "name": "colliderOffsetY",
+      "kind": "prop",
+      "sig": "colliderOffsetY: Float",
+      "doc": "Desplazamiento vertical del colisionador."
+    },
+    {
+      "name": "collisionLayer",
+      "kind": "prop",
+      "sig": "collisionLayer: Int",
+      "doc": "Capa de colisión."
+    },
+    {
+      "name": "emitting",
+      "kind": "prop",
+      "sig": "emitting: Bool",
+      "doc": "Activa la emisión de partículas."
+    },
+    {
+      "name": "lightOn",
+      "kind": "prop",
+      "sig": "lightOn: Bool",
+      "doc": "Enciende o apaga la luz."
+    },
+    {
+      "name": "lightIntensity",
+      "kind": "prop",
+      "sig": "lightIntensity: Float",
+      "doc": "Intensidad de la luz (≥ 0)."
     },
     {
       "name": "lightRadius",
       "kind": "prop",
       "sig": "lightRadius: Float",
-      "doc": "Radio de su luz."
+      "doc": "Radio de la luz (≥ 1)."
     },
     {
       "name": "lightDirection",
       "kind": "prop",
       "sig": "lightDirection: Float",
-      "doc": "Dirección de su luz (grados)."
+      "doc": "Dirección del foco en radianes."
+    },
+    {
+      "name": "velocity",
+      "kind": "prop",
+      "sig": "velocity: Vec2",
+      "doc": "Velocidad del cuerpo físico. (solo Character2D)"
+    },
+    {
+      "name": "isGrounded",
+      "kind": "prop",
+      "sig": "isGrounded: Bool",
+      "doc": "true si el cuerpo toca el suelo. (solo Character2D) [solo lectura]"
+    },
+    {
+      "name": "gravityScale",
+      "kind": "prop",
+      "sig": "gravityScale: Float",
+      "doc": "Multiplicador de gravedad. (solo Character2D)"
     },
     {
       "name": "destroy",
-      "kind": "fn",
+      "kind": "method",
       "sig": "destroy()",
-      "doc": "Elimina la entidad."
+      "doc": "Destruye la entidad."
     },
     {
       "name": "hasTag",
-      "kind": "fn",
-      "sig": "hasTag(etiqueta: String) -> Bool",
-      "doc": "¿Tiene esa etiqueta?"
+      "kind": "method",
+      "sig": "hasTag(tag: String) -> Bool",
+      "doc": "Indica si tiene la etiqueta."
     },
     {
       "name": "addTag",
-      "kind": "fn",
-      "sig": "addTag(etiqueta: String)",
+      "kind": "method",
+      "sig": "addTag(tag: String)",
       "doc": "Añade una etiqueta."
     },
     {
       "name": "playAnimation",
-      "kind": "fn",
-      "sig": "playAnimation(nombre: String)",
-      "doc": "Reproduce una animación."
-    },
-    {
-      "name": "setColor",
-      "kind": "fn",
-      "sig": "setColor(r, g, b)",
-      "doc": "Tinte del sprite (0…1)."
-    },
-    {
-      "name": "setSize",
-      "kind": "fn",
-      "sig": "setSize(ancho, alto)",
-      "doc": "Tamaño del sprite."
-    },
-    {
-      "name": "setLightColor",
-      "kind": "fn",
-      "sig": "setLightColor(r, g, b)",
-      "doc": "Color de su luz."
+      "kind": "method",
+      "sig": "playAnimation(name: String)",
+      "doc": "Reproduce un clip de animación."
     },
     {
       "name": "overlapping",
-      "kind": "fn",
+      "kind": "method",
       "sig": "overlapping() -> Array",
-      "doc": "Entidades que la tocan ahora."
+      "doc": "Entidades que se solapan con esta."
     },
     {
       "name": "probe",
-      "kind": "fn",
-      "sig": "probe(dx, dy) -> Array",
-      "doc": "Entidades que tocaría si se desplazara (dx, dy), sin moverla."
-    },
-    {
-      "name": "moveAndSlide",
-      "kind": "fn",
-      "sig": "moveAndSlide(delta: Float)",
-      "doc": "Mueve el cuerpo físico con colisiones y gravedad."
+      "kind": "method",
+      "sig": "probe(dx: Float, dy: Float) -> Array",
+      "doc": "Entidades que tocaría desplazada (dx, dy), sin moverla."
     },
     {
       "name": "clone",
-      "kind": "fn",
-      "sig": "clone() -> Node2D",
-      "doc": "Duplica la entidad."
+      "kind": "method",
+      "sig": "clone() -> entity",
+      "doc": "Crea una copia de la entidad."
+    },
+    {
+      "name": "setColor",
+      "kind": "method",
+      "sig": "setColor(r, g, b)",
+      "doc": "Tiñe el sprite."
+    },
+    {
+      "name": "setSize",
+      "kind": "method",
+      "sig": "setSize(w, h)",
+      "doc": "Cambia el tamaño del sprite."
     },
     {
       "name": "burst",
-      "kind": "fn",
+      "kind": "method",
       "sig": "burst(n: Int)",
       "doc": "Emite n partículas de golpe."
+    },
+    {
+      "name": "setLightColor",
+      "kind": "method",
+      "sig": "setLightColor(r, g, b)",
+      "doc": "Cambia el color de la luz."
+    },
+    {
+      "name": "moveAndSlide",
+      "kind": "method",
+      "sig": "moveAndSlide(dt: Float)",
+      "doc": "Mueve el cuerpo físico resolviendo colisiones. (solo Character2D)"
     }
   ],
   "hooks": [
