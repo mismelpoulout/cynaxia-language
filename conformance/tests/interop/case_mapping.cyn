@@ -1,0 +1,1 @@
+print("ß".upper(), "İ".lower().length)

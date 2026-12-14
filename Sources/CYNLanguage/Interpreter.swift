@@ -353,7 +353,7 @@ public final class Interpreter {
         case .unary(let op, let x):
             let v = try eval(x, env)
             if op == "-" {
-                switch v { case .int(let i): return .int(-i); case .float(let f): return .float(-f)
+                switch v { case .int(let i): if i == Int.min { throw rtErr(e.line, e.column, "R084", "Desbordamiento de entero") }; return .int(-i); case .float(let f): return .float(-f)
                 default: throw rtErr(e.line, e.column, "R080", "No se puede negar \(v.typeName)") }
             }
             return .bool(!v.truthy)
@@ -507,8 +507,8 @@ public final class Interpreter {
             case "+": let (r, o) = x.addingReportingOverflow(y); if o { throw rtErr(e.line, e.column, "R084", "Desbordamiento de entero") }; return .int(r)
             case "-": let (r, o) = x.subtractingReportingOverflow(y); if o { throw rtErr(e.line, e.column, "R084", "Desbordamiento de entero") }; return .int(r)
             case "*": let (r, o) = x.multipliedReportingOverflow(by: y); if o { throw rtErr(e.line, e.column, "R084", "Desbordamiento de entero") }; return .int(r)
-            case "/": if y == 0 { throw rtErr(e.line, e.column, "R085", "División por cero") }; return .int(x / y)
-            case "%": if y == 0 { throw rtErr(e.line, e.column, "R085", "División por cero") }; return .int(x % y)
+            case "/": if y == 0 { throw rtErr(e.line, e.column, "R085", "División por cero") }; let (q, o) = x.dividedReportingOverflow(by: y); if o { throw rtErr(e.line, e.column, "R084", "Desbordamiento de entero") }; return .int(q)
+            case "%": if y == 0 { throw rtErr(e.line, e.column, "R085", "División por cero") }; return .int(y == -1 ? 0 : x % y)
             case "<": return .bool(x < y); case ">": return .bool(x > y)
             case "<=": return .bool(x <= y); case ">=": return .bool(x >= y)
             default: throw bad()

@@ -10,4 +10,5 @@
 | Entender un error | [Códigos de error](errores.md) |
 | Usar `cyn`, el editor, VS Code o la librería Swift | [Herramientas](herramientas.md) |
 | Saber exactamente qué hace cada construcción del lenguaje | [Especificación](especificacion.md) |
+| Usar CYN en Android, JVM o un servidor Python | [CYN en Kotlin y Python](kotlin-y-python.md) |
 | Crear una implementación para Android, Windows, Linux, web… | [Implementar CYN](implementar-cyn.md) y la [suite de conformidad](../conformance/README.md) |

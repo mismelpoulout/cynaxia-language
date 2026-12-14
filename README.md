@@ -102,11 +102,17 @@ Incluye lexer, parser, comprobador de tipos (`Checker`), formateador, intérpret
 | Ruta | Contenido |
 |---|---|
 | `Sources/CYNLanguage` | **Implementación de referencia (Swift)**: lexer, parser, `Checker`, `Formatter`, intérprete y biblioteca estándar. |
-| `conformance/` | **Suite de conformidad** independiente de Swift (117 programas con su salida esperada) y su `run.sh`. |
+| `python/` | Intérprete para **Python** (`cyn-runtime`). |
+| `kotlin/` | Intérprete para **Kotlin y Android** (`runtime-android`). |
+| `conformance/` | **Suite de conformidad** independiente de Swift (programas con su salida esperada y casos de anfitrión) y su `run.sh`. |
 | `Tests/CYNLanguageTests` | Pruebas de la implementación de referencia, incluida la suite de conformidad (`swift test`). |
 | `vscode-cyn/` | Extensión de VS Code (gramática, snippets, diagnósticos, autocompletado) y su `.vsix`. |
 | `docs/` | Documentación. `api-del-motor.md` se genera con `node tools/gen-engine-api.js` desde `vscode-cyn/data/api.json`. |
 | `tools/` | Utilidades de mantenimiento. |
+
+## Usar el lenguaje desde Kotlin y Python
+
+Ver [CYN en Kotlin y Python](docs/kotlin-y-python.md).
 
 ## Contribuir
 

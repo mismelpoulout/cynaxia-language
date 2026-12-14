@@ -137,7 +137,7 @@ Son **falsos**: `null`, `false`, `0`, `0.0` y `""`. Todo lo demás es verdadero,
 ### 4.2 Igualdad (`==`, `!=`)
 
 - `Int` y `Float` se comparan por valor numérico (`1 == 1.0`).
-- `String`, `Bool`, `Null`: por valor.
+- `String`, `Bool`, `Null`: por valor. Los textos se comparan por **equivalencia canónica** Unicode: `é` precompuesta es igual a `e` + acento combinante, también como clave de diccionario.
 - `Array`: por **contenido**, elemento a elemento y recursivamente.
 - `Dict`, objeto, función y clase: por **identidad** (la misma referencia).
 - Valores de tipos distintos son siempre distintos (`0 == false` es `false`, `null == false` es `false`).
@@ -256,6 +256,8 @@ El Núcleo exige las funciones, módulos y métodos descritos en [biblioteca-est
 
 - `round` redondea **desde la mitad alejándose de cero** (`round(2.5) == 3`, `round(-2.5) == -3`); `floor`, `ceil` y `round` devuelven `Int`.
 - `int(x)` trunca hacia cero; acepta `Int`, `Float`, `Bool` y `String` numérico, y falla con `R100` en otro caso.
+- `s.contains("")` es `false`; `s.replace("", x)` devuelve `s` sin cambios; `split` conserva las partes vacías.
+- `floor`, `ceil`, `round` e `int` de un valor infinito, `NaN` o fuera de 64 bits fallan con `R100`; `abs` o `-` del entero mínimo, y dividirlo por `-1`, con `R084`.
 - `sort()` y `reverse()` devuelven un array **nuevo**; `push`, `pop`, `insert`, `removeAt` y `clear` modifican el original.
 - `String.length` cuenta **caracteres** (grupos de grafemas extendidos de Unicode), no bytes.
 - `Math.randomInt(lo, hi)` incluye ambos extremos; `Math.random()` está en `[0, 1)`. El generador y su secuencia con una semilla dada son [definidos por la implementación](#17-definido-por-la-implementación).

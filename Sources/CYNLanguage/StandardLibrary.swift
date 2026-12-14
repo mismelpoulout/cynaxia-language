@@ -64,8 +64,14 @@ extension Interpreter {
         func num1(_ n: String, _ f: @escaping (Double) -> Double, keepInt: Bool = true) {
             defineNative(n) { i, a in
                 guard a.count == 1, let x = a[0].asDouble else { throw i.argErr(n, "espera 1 número") }
-                if case .int(let v) = a[0], keepInt, n == "abs" { return .int(abs(v)) }
-                let r = f(x); return n == "abs" ? .float(r) : .int(Int(r))
+                if case .int(let v) = a[0], keepInt {
+                    if n == "abs" && v == Int.min { throw i.rtErr(0, 0, "R084", "Desbordamiento de entero") }
+                    return .int(n == "abs" ? abs(v) : v)
+                }
+                let r = f(x)
+                if n == "abs" { return .float(r) }
+                guard r.isFinite, abs(r) < 9.2e18 else { throw i.argErr(n, "valor fuera de rango") }
+                return .int(Int(r))
             }
         }
         num1("abs", { abs($0) }); num1("floor", { floor($0) }); num1("ceil", { ceil($0) }); num1("round", { $0.rounded() })

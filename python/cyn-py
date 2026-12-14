@@ -1,0 +1,4 @@
+#!/bin/sh
+# Ejecutable para conformance/run.sh sin instalar el paquete.
+here="$(cd "$(dirname "$0")" && pwd)"
+PYTHONPATH="$here" exec "${PYTHON:-python3.13}" -m cyn "$@"

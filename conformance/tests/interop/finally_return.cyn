@@ -1,0 +1,2 @@
+func f() { try { throw "x" } finally { return 1 } }
+try { print(f()) } catch e { print("c", e) }

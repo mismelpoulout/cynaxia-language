@@ -44,7 +44,7 @@ Tu implementación puede ofrecer **sus propios módulos** (por ejemplo, un `Inpu
 
 ## Plataformas y enfoques posibles
 
-Esto es orientación, no un compromiso: ninguna de estas implementaciones existe todavía.
+Ya existen implementaciones para Python y para Kotlin/Android (ver la lista de abajo). El resto es orientación, no un compromiso.
 
 | Objetivo | Enfoque |
 |---|---|
@@ -65,6 +65,8 @@ Esto es orientación, no un compromiso: ninguna de estas implementaciones existe
 | Implementación | Lenguaje | Plataformas | Estado |
 |---|---|---|---|
 | **Referencia** (`Sources/CYNLanguage`) | Swift | macOS, iOS | Pasa la suite completa. Ver [herramientas](herramientas.md). |
+| [`python/`](../python) | Python 3.12+ | Linux, macOS | Pasa la suite completa. Ver [CYN en Kotlin y Python](kotlin-y-python.md). |
+| [`kotlin/`](../kotlin) | Kotlin | Android, JVM | Pasa la suite completa (probado en JVM de escritorio). |
 
 ¿Has hecho una implementación? Abre un *pull request* añadiéndola a esta tabla con el enlace y el resultado de `conformance/run.sh`.
 

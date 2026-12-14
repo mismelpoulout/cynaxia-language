@@ -1,0 +1,20 @@
+// Reglas de ejemplo para los casos compartidos de la API de anfitrión.
+func eco(v) { return v }
+func describir(v) { return type(v) + ":" + str(v) }
+func sumar(a: Int, b: Int) -> Int { return a + b }
+func dividir(a, b) { return a / b }
+func largo(s: String) -> Int { return s.length }
+func pedir(motivo: String?) -> String { return motivo ?? "sin motivo" }
+func siguiente(estado: String, evento: String) -> String? {
+    let tabla = {"PENDING": {"accept": "ACTIVE", "reject": "REJECTED"}}
+    let fila = tabla[estado]
+    if fila == null { return null }
+    return fila[evento]
+}
+func claves(d: Dict) -> Array { return d.keys() }
+func bucle() { while true {} }
+func recursion(n) { return recursion(n + 1) }
+func duplicar() { var s = "x"
+    while true { s = s + s } }
+func fallar() { throw "regla rota" }
+func funcion() { return func() {} }

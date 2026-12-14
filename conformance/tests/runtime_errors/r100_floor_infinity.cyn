@@ -1,0 +1,1 @@
+print(floor(Math.pow(10.0, 400.0)))

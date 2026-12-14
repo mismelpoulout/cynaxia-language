@@ -1,0 +1,6 @@
+let compuesta = "é"
+let descompuesta = "é"
+print(compuesta == descompuesta, compuesta.length, descompuesta.length)
+let d = {}
+d[compuesta] = 1
+print(d[descompuesta])

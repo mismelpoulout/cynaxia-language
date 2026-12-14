@@ -1,0 +1,3 @@
+var a = [1]
+a.push(a.length)
+print(a, a.contains(1), a.indexOf(9))

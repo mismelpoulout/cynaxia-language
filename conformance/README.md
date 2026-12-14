@@ -71,3 +71,7 @@ Lo marcado como [definido por la implementación](../docs/especificacion.md#17-d
 4. Si la prueba revela un caso que la especificación no cubre, añade la regla a la especificación en el mismo cambio.
 
 La implementación de referencia en Swift ejecuta esta misma suite en `swift test` (`Tests/CYNLanguageTests/ConformanceTests.swift`).
+
+## Casos de anfitrión
+
+`host/reglas.cyn` y `host/reglas.json` comprueban la API de incrustación: conversión de argumentos y resultados, errores y límites. Cada caso es `{"call", "args", "expect"}` o `{"call", "args", "error"}`. Los ejecutan las pruebas de Python y de Kotlin. La categoría `tests/interop` cubre comportamientos donde los lenguajes anfitriones difieren entre sí (división, Unicode, conversiones).
